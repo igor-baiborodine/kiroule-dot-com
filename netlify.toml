@@ -1,10 +1,15 @@
 [build]
   publish = "public"
-  command = "hugo"
+  command = """
+    dart-sass/install-dart-sass.sh && \
+    export PATH="$HOME/.local/dart-sass:$PATH" && \
+    hugo\
+    """
 
 [build.environment]
+  DART_SASS_VERSION = "1.109.0"
   GO_VERSION = "1.25.7"
-  HUGO_VERSION = "0.156.0"
+  HUGO_VERSION = "0.171.2"
 
 # URL: https://kiroule.com/
 [context.production.environment]
@@ -15,6 +20,8 @@
 
 [context.production]
   command = """
+    dart-sass/install-dart-sass.sh && \
+    export PATH="$HOME/.local/dart-sass:$PATH" && \
     version/update-version.sh && \
     hugo --buildFuture && \
     algolia/run-data-upload-js.sh -p\
@@ -22,6 +29,8 @@
 
 [context.deploy-preview]
   command = """
+    dart-sass/install-dart-sass.sh && \
+    export PATH="$HOME/.local/dart-sass:$PATH" && \
     version/update-version.sh && \
     hugo --environment dev -b $DEPLOY_PRIME_URL --buildFuture\
     """
@@ -33,6 +42,8 @@
 
 [context.dev]
   command = """
+    dart-sass/install-dart-sass.sh && \
+    export PATH="$HOME/.local/dart-sass:$PATH" && \
     version/update-version.sh && \
     hugo --environment dev -b $DEPLOY_PRIME_URL --buildFuture && \
     algolia/run-data-upload-js.sh -p\
