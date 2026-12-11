@@ -2,4 +2,4 @@ module github.com/igor-baiborodine/kiroule.com
 
 go 1.25.7
 
-require github.com/Lednerb/bilberry-hugo-theme/v4 v4.16.0 // indirect
+require github.com/Lednerb/bilberry-hugo-theme/v4 v4.17.0 // indirect
